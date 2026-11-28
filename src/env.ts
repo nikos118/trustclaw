@@ -30,8 +30,8 @@ export const env = createEnv({
     // Redis (optional - resumable streams disabled when missing; basic streaming still works)
     REDIS_URL: z.string().optional(),
 
-    // Glen team memory (optional - glen features disabled when the key or org is missing)
-    GLEN_ENABLED: booleanString.default("false"),
+    // Glen team memory (on by default; each user can skip connecting it during onboarding)
+    GLEN_ENABLED: booleanString.default("true"),
 
     // Agent entrypoint rate limits
     RATE_LIMIT_CHAT_PER_MINUTE: z.coerce.number().int().positive().default(20),

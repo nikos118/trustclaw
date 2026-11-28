@@ -10,7 +10,7 @@ export async function askGlenEnabled(args: { existingEnvKeys: Set<string> }) {
   return ensure(
     await confirm({
       message:
-        "Enable glen team memory? Each user connects their own glen account during onboarding (recommended)",
+        "Enable glen team memory? Onboarding asks each user to connect their own glen account, and they can skip it (recommended)",
       initialValue: true,
     }),
   );
