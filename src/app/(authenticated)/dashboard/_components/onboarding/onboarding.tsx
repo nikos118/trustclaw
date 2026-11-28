@@ -320,6 +320,7 @@ export function Onboarding({
               onConnected={() => setGlenConnected(true)}
               onNext={() => goToStep("model")}
               onBack={goBack}
+              onSkip={() => goToStep("model")}
             />
           )}
 

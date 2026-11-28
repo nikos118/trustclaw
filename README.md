@@ -54,7 +54,7 @@ LLM and embedding calls route through Vercel AI Gateway - **no Anthropic or Open
 - 3-layer context management (pruning, memory flush, summarization compaction) so conversations can run indefinitely
 - 1000+ Composio tool integrations (Gmail, GitHub, Slack, Notion, Linear, Calendar, Drive, Stripe, HubSpot, …) gated by the user's connected accounts
 - Cron-scheduled agent runs for recurring tasks
-- Optional [glen](https://tryglen.com) team memory: set `GLEN_ENABLED=true` and each user connects their own glen account during onboarding. Their turns are recorded to their team's glen memory, and the agent gets a `glen_search` tool to search what the team already worked out
+- Optional [glen](https://tryglen.com) team memory: set `GLEN_ENABLED=true` and onboarding asks each user to connect their own glen account (they can skip it). Connected users' turns are recorded to their team's glen memory, and the agent gets a `glen_search` tool to search what the team already worked out
 - Username/password login via Better Auth
 
 ---
@@ -179,7 +179,7 @@ For Telegram, point your bot's webhook at `<NEXT_PUBLIC_APP_URL>/api/telegram-we
 | `TELEGRAM_BOT_TOKEN` _(optional)_ | Telegram bot |
 | `TELEGRAM_BOT_USERNAME` _(optional)_ | Telegram bot |
 | `TELEGRAM_WEBHOOK_SECRET` _(optional)_ | Telegram webhook auth |
-| `GLEN_ENABLED` _(optional)_ | `true` to have each user connect [glen](https://tryglen.com) team memory during onboarding. Defaults to `false` |
+| `GLEN_ENABLED` _(optional)_ | `true` to ask each user to connect [glen](https://tryglen.com) team memory during onboarding (skippable). Defaults to `false` |
 
 See [`.env.example`](./.env.example) for the full template.
 

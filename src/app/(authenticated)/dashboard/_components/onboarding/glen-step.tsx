@@ -17,6 +17,7 @@ interface GlenStepProps {
   onConnected: () => void;
   onNext: () => void;
   onBack: () => void;
+  onSkip: () => void;
 }
 
 export function GlenStep({
@@ -24,6 +25,7 @@ export function GlenStep({
   onConnected,
   onNext,
   onBack,
+  onSkip,
 }: GlenStepProps) {
   const [apiKey, setApiKey] = useState("");
   const [orgId, setOrgId] = useState("");
@@ -60,6 +62,7 @@ export function GlenStep({
       subtitle="I'll record our conversations to your team's glen memory and search what your team already worked out."
       onNext={() => saveConnection.mutate({ apiKey, orgId })}
       onBack={onBack}
+      onSkip={onSkip}
       nextDisabled={!apiKey.trim() || !orgId.trim() || saveConnection.isPending}
       nextLabel={saveConnection.isPending ? "Checking..." : "Connect"}
     >
